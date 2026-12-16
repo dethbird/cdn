@@ -556,9 +556,9 @@ fastify.post('/api/media/upload', async (request, reply) => {
     fastify.log.info({ mediaId: media.id, publicId: media.publicId, type: mediaType }, 'Media uploaded successfully');
 
     let previewUrl = getPublicUrl(`${mediaTypePrefix}/${media.publicId}/960.webp`);
-    if (isZip) previewUrl = getPublicUrl(`${mediaTypePrefix}/${media.publicId}/${encodeURIComponent(data.filename)}`);
-    else if (isAudio) previewUrl = getPublicUrl(`${mediaTypePrefix}/${media.publicId}/${encodeURIComponent(data.filename)}`);
-    else if (isVideo) previewUrl = getPublicUrl(`${mediaTypePrefix}/${media.publicId}/${encodeURIComponent(data.filename)}`);    
+    if (isZip) previewUrl = getPublicUrl(`${mediaTypePrefix}/${media.publicId}/${data.filename}`);
+    else if (isAudio) previewUrl = getPublicUrl(`${mediaTypePrefix}/${media.publicId}/${data.filename}`);
+    else if (isVideo) previewUrl = getPublicUrl(`${mediaTypePrefix}/${media.publicId}/${data.filename}`);
 
     return {
       success: true,
