@@ -14,7 +14,7 @@ export default function FileUpload({ collections, selectedCollectionId, onCollec
   const [uppy] = useState(() => {
     const u = new Uppy({
       restrictions: {
-        allowedFileTypes: ['image/*', 'application/zip', 'application/x-zip-compressed', 'audio/mpeg', 'audio/mp3', 'audio/wav', 'audio/x-wav', 'video/mp4'],
+        allowedFileTypes: ['image/*', 'application/zip', 'application/x-zip-compressed', 'audio/mpeg', 'audio/mp3', 'audio/wav', 'audio/x-wav', 'audio/mp4', 'audio/x-m4a', 'audio/m4a', 'audio/aac', '.m4a', 'video/mp4'],
         maxNumberOfFiles: 1
       },
       autoProceed: false

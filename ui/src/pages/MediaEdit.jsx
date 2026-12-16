@@ -134,9 +134,7 @@ export default function MediaEdit() {
                   <circle cx="18" cy="16" r="3"></circle>
                 </svg>
                 {displayVariant && (
-                  <audio controls className="mt-4" style={{ width: '100%' }}>
-                    <source src={displayVariant.url} type="audio/mpeg" />
-                  </audio>
+                  <audio controls className="mt-4" style={{ width: '100%' }} src={displayVariant.url}></audio>
                 )}
               </div>
             ) : isVideo && displayVariant ? (

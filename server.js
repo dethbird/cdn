@@ -388,11 +388,14 @@ fastify.post('/api/media/upload', async (request, reply) => {
     // Validate mime type
     const isImage = data.mimetype.startsWith('image/');
     const isZip = data.mimetype === 'application/zip' || data.mimetype === 'application/x-zip-compressed';
-    const isAudio = data.mimetype === 'audio/mpeg' || data.mimetype === 'audio/mp3' || data.mimetype === 'audio/wav' || data.mimetype === 'audio/x-wav';
+    // Browsers often send m4a as audio/x-m4a, audio/aac, or a generic type, so also check the extension
+    const isM4a = ['audio/mp4', 'audio/x-m4a', 'audio/m4a', 'audio/aac'].includes(data.mimetype) ||
+      (/\.m4a$/i.test(data.filename || '') && ['application/octet-stream', ''].includes(data.mimetype));
+    const isAudio = data.mimetype === 'audio/mpeg' || data.mimetype === 'audio/mp3' || data.mimetype === 'audio/wav' || data.mimetype === 'audio/x-wav' || isM4a;
     const isVideo = data.mimetype === 'video/mp4';
     
     if (!isImage && !isZip && !isAudio && !isVideo) {
-      return reply.code(400).send({ error: 'Only image, audio (MP3/WAV), video (MP4), and zip files are allowed' });
+      return reply.code(400).send({ error: 'Only image, audio (MP3/WAV/M4A), video (MP4), and zip files are allowed' });
     }
 
     // Read file to buffer once
@@ -422,7 +425,7 @@ fastify.post('/api/media/upload', async (request, reply) => {
       ownerUserId: sessionUser.userId,
       type: mediaType,
       originalFilename: data.filename,
-      mimeType: data.mimetype,
+      mimeType: isM4a ? 'audio/mp4' : data.mimetype,
       bytes: buffer.length,
       sha256: sha256,
       width: width,
@@ -453,11 +456,12 @@ fastify.post('/api/media/upload', async (request, reply) => {
         height: null
       });
     } else if (isAudio) {
-      // Convert WAV to MP3 if needed, then upload to R2
+      // Convert WAV to MP3 if needed (M4A is stored as-is), then upload to R2
       const isWav = data.mimetype === 'audio/wav' || data.mimetype === 'audio/x-wav';
       let audioBuffer = buffer;
-      let audioContentType = data.mimetype;
+      let audioContentType = isM4a ? 'audio/mp4' : data.mimetype;
       let audioFilename = data.filename;
+      let audioFormat = isM4a ? 'm4a' : 'mp3';
 
       if (isWav) {
         audioBuffer = await convertWavToMp3(buffer);
@@ -479,7 +483,7 @@ fastify.post('/api/media/upload', async (request, reply) => {
       await createMediaAsset({
         mediaId: media.id,
         variant: 'original',
-        format: 'mp3',
+        format: audioFormat,
         path: key,
         bytes: audioBuffer.length,
         width: null,

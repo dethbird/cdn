@@ -154,9 +154,7 @@ export default function CollectionView() {
                           <circle cx="6" cy="18" r="3"></circle>
                           <circle cx="18" cy="16" r="3"></circle>
                         </svg>
-                        <audio controls className="audio-player">
-                          <source src={displayVariant.url} type="audio/mpeg" />
-                        </audio>
+                        <audio controls className="audio-player" src={displayVariant.url}></audio>
                       </div>
                     </div>
                   ) : isVideo ? (
@@ -281,9 +279,7 @@ export default function CollectionView() {
                       <circle cx="18" cy="16" r="3"></circle>
                     </svg>
                   </div>
-                  <audio controls autoPlay style={{ width: '100%', maxWidth: '600px' }}>
-                    <source src={previewMedia.variants[0]?.url} type="audio/mpeg" />
-                  </audio>
+                  <audio controls autoPlay style={{ width: '100%', maxWidth: '600px' }} src={previewMedia.variants[0]?.url}></audio>
                   {previewMedia.title && (
                     <p className="has-text-white mt-4 is-size-5">{previewMedia.title}</p>
                   )}
